@@ -1,9 +1,8 @@
-<%= form_with(model: chat, url: chats_path) do |form| %>
+<%= form_with(model: chat, url: chats_path, class: "space-y-6") do |form| %>
   <% if chat.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(chat.errors.count, "error") %> prohibited this chat from being saved:</h2>
-
-      <ul>
+    <div class="p-4 bg-red-500/20 border border-red-500/50 rounded-lg text-red-300">
+      <h2 class="font-semibold mb-2"><%= pluralize(chat.errors.count, "error") %> prohibited this chat from being saved:</h2>
+      <ul class="list-disc list-inside space-y-1 text-sm">
         <% chat.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
@@ -11,11 +10,16 @@
     </div>
   <% end %>
 
-  <div style="margin-top: 15px;">
-    <%= form.text_area :prompt, style: "width: 100%; max-width: 600px;", placeholder: "What would you like to discuss?", autofocus: true %>
+  <div>
+    <%= form.text_area :prompt, 
+        class: "w-full px-4 py-3 bg-gray-900/50 border border-gray-700 rounded-lg text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none transition-all",
+        rows: 6,
+        placeholder: "What would you like to discuss?", 
+        autofocus: true %>
   </div>
 
-  <div>
-    <%= form.submit "Start new chat" %>
+  <div class="flex justify-end">
+    <%= form.submit "Start new chat", 
+        class: "px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105 cursor-pointer" %>
   </div>
 <% end %>

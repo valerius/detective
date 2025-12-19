@@ -1,13 +1,41 @@
-<div id="message_<%= message.id %>" class="message"
-     style="margin-bottom: 20px; padding: 10px; border-left: 3px solid <%= message.role == 'user' ? '#007bff' : '#28a745' %>">
-  <div style="font-weight: bold; margin-bottom: 5px;">
-    <%= message.role&.capitalize %>
-  </div>
-  <div id="message_<%= message.id %>_content" style="white-space: pre-wrap;"><%= message.content %></div>
-  <% if message.tool_call? %>
-    <%= render "messages/tool_calls", message: message %>
+<div id="message_<%= message.id %>" class="message group animate-fade-in">
+  <% if message.role == 'user' %>
+    <!-- User Message -->
+    <div class="flex justify-end mb-6">
+      <div class="max-w-3xl">
+        <div class="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl rounded-br-md px-5 py-4 shadow-lg">
+          <div id="message_<%= message.id %>_content" class="text-white whitespace-pre-wrap break-words"><%= message.content %></div>
+        </div>
+        <div class="text-xs text-gray-500 mt-2 text-right px-2">
+          <%= message.created_at&.strftime("%I:%M %p") %>
+        </div>
+      </div>
+    </div>
+  <% else %>
+    <!-- Assistant Message -->
+    <div class="flex justify-start mb-6">
+      <div class="max-w-3xl w-full">
+        <div class="flex items-start gap-3">
+          <div class="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-purple-600 flex items-center justify-center shadow-lg">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+            </svg>
+          </div>
+          <div class="flex-1">
+            <div class="bg-gray-800/50 border border-gray-700/50 rounded-2xl rounded-bl-md px-5 py-4 backdrop-blur-sm shadow-lg">
+              <div id="message_<%= message.id %>_content" class="text-gray-100 whitespace-pre-wrap break-words"><%= message.content %></div>
+              <% if message.tool_call? %>
+                <div class="mt-4 pt-4 border-t border-gray-700">
+                  <%= render "messages/tool_calls", message: message %>
+                </div>
+              <% end %>
+            </div>
+            <div class="text-xs text-gray-500 mt-2 px-2">
+              <%= message.created_at&.strftime("%I:%M %p") %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   <% end %>
-  <div style="font-size: 0.85em; color: #666; margin-top: 5px;">
-    <%= message.created_at&.strftime("%I:%M %p") %>
-  </div>
 </div>
