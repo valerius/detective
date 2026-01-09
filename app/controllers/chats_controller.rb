@@ -13,7 +13,7 @@ class ChatsController < ApplicationController
   def create
     return unless prompt.present?
 
-    @chat = Chat.create!(model: "llama3", provider: "ollama")
+    @chat = Chat.create!(model: "llama3.1", provider: "ollama")
     ChatResponseJob.perform_later(@chat.id, prompt)
 
     redirect_to @chat, notice: "Chat was successfully created."
