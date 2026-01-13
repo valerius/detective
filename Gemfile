@@ -65,6 +65,6 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "ruby_llm", "~> 1.9"
+gem "ruby_llm", "~> 1.10"
 
 gem "tailwindcss-rails", "~> 4.4"
